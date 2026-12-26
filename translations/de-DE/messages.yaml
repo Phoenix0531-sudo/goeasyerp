@@ -103,7 +103,7 @@ messages:
   ERR_FAILED_CREATE_USER: "Benutzer konnte nicht angelegt werden"
   ERR_SETUP_ERROR: "Bei der Einrichtung ist ein Fehler aufgetreten"
   ERR_COMPANY_NAME_REQUIRED: "Bitte geben Sie einen Mandantennamen ein"
-  ERR_FAILED_CREATE_COMPANY: "Mandant konnte nicht angelegt werden"
+  ERR_FAILED_CREATE_COMPANY: "Der Mandant konnte nicht angelegt werden"
   ERR_GENERIC: "Ein Fehler ist aufgetreten"
 
   # Home Page
@@ -852,8 +852,8 @@ messages:
   CONSOL_CANNOT_ERASE: "Bereits konsolidierte Posten können nicht gelöscht werden, weil die Finanzbuchhaltung sonst um einen Betrag von %1 nicht ausgeglichen wäre. Prüfen Sie manuell gebuchte Sachposten auf %2 für Buchungen über Konzernmandanten hinweg."
   CONSOL_BU_MAX_DAYS: "Konzernmandant %1: Der Import kann höchstens %2 Tage umfassen."
   CONSOL_MAX_DAYS: "Der Import kann höchstens %1 Tage umfassen."
-  CONSOL_ENTER_STARTING_DATE: "Bitte geben Sie das Startdatum des Konsolidierungszeitraums ein."
-  CONSOL_ENTER_ENDING_DATE: "Bitte geben Sie das Enddatum des Konsolidierungszeitraums ein."
+  CONSOL_ENTER_STARTING_DATE: "Geben Sie das Startdatum der Konsolidierungsperiode ein."
+  CONSOL_ENTER_ENDING_DATE: "Geben Sie das Enddatum der Konsolidierungsperiode ein."
   CONSOL_CHANGED_BY: "Geändert durch Konsolidierung am %1"
   CONSOL_ADJUSTED: "%1 am %4 von %2 auf %3 reguliert"
   CONSOL_OPENING_ADJUSTMENT: "Regulierung der Eröffnungsbuchungen am %1"

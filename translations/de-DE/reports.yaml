@@ -131,12 +131,12 @@ reports:
     texts:
       TITLE: "Debitor – Etiketten"
   "111":
-    caption: "Debitor – Top 10 Liste"
+    caption: "Debitor – Top-10-Liste"
     options:
       show: "Anzeigen"
       no_of_customers: "Anzahl Debitoren"
     texts:
-      TITLE: "Debitor – Top 10 Liste"
+      TITLE: "Debitor – Top-10-Liste"
       BALANCE_LCY: "Saldo (MW)"
       NAME: "Name"
       PCT: "% der Summe"
@@ -155,9 +155,9 @@ reports:
       PROFIT_LCY: "DB (MW)"
       SALES_LCY: "Verkauf (MW)"
   "113":
-    caption: "Debitor/Artikel Verkauf"
+    caption: "Debitor/Artikel-Verkäufe"
     texts:
-      TITLE: "Debitor/Artikel Verkauf"
+      TITLE: "Debitor/Artikel-Verkäufe"
       AMOUNT: "Betrag"
       CUSTOMER_TOTAL: "Debitor gesamt"
       DISCOUNT_AMOUNT: "Rabattbetrag"
@@ -261,12 +261,12 @@ reports:
     texts:
       TITLE: "Kreditor – Etiketten"
   "311":
-    caption: "Kreditor – Top 10 Liste"
+    caption: "Kreditor – Top-10-Liste"
     options:
       show: "Anzeigen"
       no_of_vendors: "Anzahl Kreditoren"
     texts:
-      TITLE: "Kreditor – Top 10 Liste"
+      TITLE: "Kreditor – Top-10-Liste"
       BALANCE_LCY: "Saldo (MW)"
       NAME: "Name"
       PCT: "% der Summe"
@@ -284,9 +284,9 @@ reports:
       PMT_DISCOUNTS_LCY: "Skontobeträge (MW)"
       PURCHASES_LCY: "Einkauf (MW)"
   "313":
-    caption: "Kreditor/Artikel Einkauf"
+    caption: "Kreditor/Artikel-Einkäufe"
     texts:
-      TITLE: "Kreditor/Artikel Einkauf"
+      TITLE: "Kreditor/Artikel-Einkäufe"
       AMOUNT: "Betrag"
       DISCOUNT_AMOUNT: "Rabattbetrag"
       INVOICED_QUANTITY: "Fakturierte Menge"
@@ -407,12 +407,12 @@ reports:
       OUTSTANDING_QUANTITY: "Restauftragsmenge"
       VENDOR_NO: "Kreditorennr."
   "711":
-    caption: "Lager – Top 10 Liste"
+    caption: "Lager – Top-10-Liste"
     options:
       show: "Anzeigen"
       no_of_items: "Anzahl Artikel"
     texts:
-      TITLE: "Lager – Top 10 Liste"
+      TITLE: "Lager – Top-10-Liste"
       INVENTORY: "Lagerbestand"
       PCT: "%"
       RANK: "Rang"
@@ -880,7 +880,7 @@ reports:
     texts:
       WINDOW: "Artikelposten werden komprimiert...\n\nArtikelnr.           #1##########\nDatum                #2######\n\nAnzahl neue Posten   #3######\nAnzahl gel. Posten   #4######"
   "209":
-    caption: "Verkaufsreservierung Verfügb."
+    caption: "Verkauf – Reservierungsverfügbarkeit"
     options:
       show_sales_lines: "Verkaufszeilen anzeigen"
       show_reservation_entries: "Reservierungsposten anzeigen"
@@ -902,7 +902,7 @@ reports:
       STATUS_3: "Teillieferung"
       STATUS_4: "Keine Lieferung"
   "409":
-    caption: "Einkaufsreservierung Verfügb."
+    caption: "Einkauf – Reservierungsverfügbarkeit"
     options:
       show_purchase_lines: "Einkaufszeilen anzeigen"
       show_reservation_entries: "Reservierungsposten anzeigen"
@@ -924,7 +924,7 @@ reports:
       STATUS_3: "Teillieferung"
       STATUS_4: "Keine Lieferung"
   "723":
-    caption: "Artikel-Buch.-Blatt Reservierung Verfügb."
+    caption: "Artikel-Buch.-Blatt – Reservierungsverf."
     options:
       show_item_jnl_lines: "Artikel-Buch.-Blattzeilen anzeigen"
       show_reservation_entries: "Reservierungsposten anzeigen"
@@ -959,13 +959,13 @@ reports:
       CUSTOMER_NAME: "Debitorenname"
       UNIT_AMOUNT: "VK-Preis"
   "705":
-    caption: "Seriennummern Status/Alter"
+    caption: "Seriennummern – Status/Alter"
     texts:
       PAGE: "Seite"
       SERIAL_NO: "Seriennr."
       POSTING_DATE: "Buchungsdatum"
       UNIT_COST: "Einstandspreis"
-      TITLE: "Seriennummern Status/Alter"
+      TITLE: "Seriennummern – Status/Alter"
       AS_OF: "Stand"
       LOCATION_CODE: "Lagerortcode"
       DAYS_AGED: "Alter in Tagen"
@@ -1061,9 +1061,9 @@ reports:
       NOT_BOTH: "%1 und %2 dürfen nicht beide %3 sein."
       NOT_SPECIFIED_WHEN: "%1 darf nicht angegeben werden, wenn %2 = %3."
       NOT_TOGETHER: "%1 darf nicht zusammen mit %2 = %3 angegeben werden."
-      IDENTICAL: "%1 muss mit %2 identisch sein."
+      IDENTICAL: "%1 muss mit %2 übereinstimmen."
       CANNOT_BE_CLOSING: "%1 kann kein Abschlussdatum sein."
-      FA_DATE_NOT_ALLOWED: "%1 liegt nicht im zugelassenen Buchungszeitraum."
+      FA_DATE_NOT_ALLOWED: "%1 liegt nicht in Ihrem zulässigen Buchungszeitraum."
       INSURANCE_NOT_ACTIVATED: "Die Versicherungsintegration ist für %1 %2 nicht aktiviert."
       NOT_WHEN_SPECIFIED: "%1 darf nicht angegeben werden, wenn %2 angegeben ist."
       GL_INTEGRATION_NOT_POSTED: "Wenn die Fibu-Integration nicht aktiviert ist, darf %1 nicht im Fibu Buch.-Blatt gebucht werden."
@@ -1086,7 +1086,7 @@ reports:
     caption: "Stücklisten-Buch.-Blatt – Test"
     texts:
       TITLE: "Stücklisten-Buch.-Blatt – Test"
-      BOM_COSTING_METHOD: "%1 für Stückliste %2 kann nicht %3 sein."
+      BOM_COSTING_METHOD: "%1 für Stückliste %2 darf nicht %3 sein."
       COMP_COSTING_METHOD: "%1 darf für Artikel %3 nicht %2 sein."
       NOT_A_BOM: "Artikel %1 ist keine Stückliste."
   "803":
@@ -1219,7 +1219,7 @@ reports:
       TOTAL_FOR_PROJECT: "Summe für Projektnr. %1"
       TITLE_FOR: "Projektkostenbudget für Projekt: %1"
   "1210":
-    caption: "Projekt Ist zu Budget (Kosten)"
+    caption: "Projekt Ist/Budget (Kosten)"
     texts:
       PAGE: "Seite"
       PROJECT_DESCRIPTION: "Projektbeschreibung"
@@ -1235,7 +1235,7 @@ reports:
       BUDGET: "Budgetierte Gesamtkosten"
       TITLE_FOR_COST: "Ist-Kosten zu Budgetkosten für Projekt %1"
   "1211":
-    caption: "Projekt Ist zu Budget (Preis)"
+    caption: "Projekt Ist/Budget (Preis)"
     texts:
       PAGE: "Seite"
       PROJECT_DESCRIPTION: "Projektbeschreibung"
@@ -1513,7 +1513,7 @@ reports:
       PROFIT_PERCENT: "DB %"
       UNIT_PRICE: "VK-Preis"
   "795":
-    caption: "Lagerregulierung fakt. Einstandspreise"
+    caption: "Lagerwerte regulieren"
     options:
       starting_date: "Startdatum"
       ending_date: "Enddatum"
@@ -2472,7 +2472,7 @@ reports:
       WHOLE_ADD_CURR: "Beträge in ganzen %1."
       ALL_ENTRIES: "Der Bericht enthält alle USt.-Posten."
       CLOSED_ENTRIES: "Der Bericht enthält nur geschlossene USt.-Posten."
-      ROW_NO: "Zeilennr."
+      ROW_NO: "Zeilenbez."
       DESCRIPTION: "Beschreibung"
       AMOUNT: "Betrag"
   "7":
@@ -2782,7 +2782,7 @@ reports:
       APPLIES_TO: "Zu Rechnung"
       FILE_NAME: "Verkaufsgutschrift %1"
   "208":
-    caption: "Verkauf – Lieferung"
+    caption: "Verkauf – Lieferschein"
     options:
       no_of_copies: "Anzahl Kopien"
       print_company_address: "Firmenadresse drucken"
@@ -2986,7 +2986,7 @@ reports:
       DIRECT_UNIT_COST: "EK-Preis"
       VENDOR_CR_MEMO_NO: "Kred.-Gutschriftsnr."
   "408":
-    caption: "Einkauf – Lieferung"
+    caption: "Einkauf – Wareneingang"
     options:
       no_of_copies: "Anzahl Kopien"
       print_company_address: "Firmenadresse drucken"
@@ -3037,7 +3037,7 @@ reports:
       NOT_TOGETHER_WITH: "%1 darf nicht zusammen mit %2 = %3 angegeben werden."
       NOT_WHEN_BUDGETED: "%1 darf nicht angegeben werden, wenn %2 ein(e) %3 ist."
       NO_INSURANCE_INTEGRATION: "Die Versicherungsintegration ist für %1 %2 nicht aktiviert."
-      MUST_BE_IDENTICAL: "%1 muss mit %2 identisch sein."
+      MUST_BE_IDENTICAL: "%1 muss mit %2 übereinstimmen."
   "5622":
     caption: "Versicherungs-Buch.-Blatt – Test"
     texts:

@@ -729,7 +729,7 @@ messages:
   BALANCE_CHECK_ENTRIES: "Transaktionens redovisningstransaktioner"
   BALANCE_CHECK_DIFFERENCE: "Differens"
   # G/L Balance Check (codeunit 904)
-  GL_CHECK_TITLE: "Redovisning – balanskontroll"
+  GL_CHECK_TITLE: "Redovisningskontroll"
   GL_CHECK_CHECKING: "Kontrollerar redovisningstransaktionerna..."
   GL_CHECK_OK: "Redovisningen balanserar: %1 redovisningstransaktioner och %2 redovisningsregister har kontrollerats, inga problem hittades."
   SECURITY_CHECK_OK: "%1 säkerhetshändelser har kontrollerats, inget att rapportera."
