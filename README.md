@@ -44,7 +44,7 @@
 | **Resources** | Resources and resource groups, capacity, journals, work types, costs and prices |
 | **Projects** | Projects with phases, tasks and steps, budgets, journals, actual-to-budget and billing reports |
 | **Assets & Depreciation** | Fixed assets, depreciation books and tables, fixed asset journals, insurance, maintenance |
-| **Administration** | Several companies in one installation, users, roles and permissions, job queue, email (SMTP), interface in English, Danish and Norwegian, themes, configurable menus, extension apps |
+| **Administration** | Several companies in one installation, users, roles and permissions, job queue, email (SMTP), interface in English, Danish and Norwegian (German and Swedish in beta), themes, configurable menus, extension apps |
 
 In every module, **Navigate** finds all entries and documents linked to a posting. Every journal is checked to balance before it posts.
 
@@ -102,7 +102,7 @@ openerp/
 │   └── foundation/      # Core framework (types, database, i18n, etc.)
 ├── frontend/            # SvelteKit frontend
 ├── tools/tablegen/      # Code generation tool
-└── translations/        # Interface languages (en-US, da-DK, nb-NO)
+└── translations/        # Interface languages (en-US, da-DK, nb-NO; de-DE, sv-SE in beta)
 ```
 
 ### Build and run

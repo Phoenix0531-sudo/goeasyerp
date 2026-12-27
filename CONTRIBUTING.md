@@ -7,7 +7,7 @@ Thank you for your interest in GoEasyERP. There are many ways to help, and code 
 - **Try it and report what goes wrong.** Install it with the one-line command in the [README](README.md), or use the [live demo](https://goeasyerp.org/demo/), and open an [issue](https://github.com/hansjlachmann/goeasyerp/issues/new/choose) for anything that breaks.
 - **Ask and answer questions** in [Discussions](https://github.com/hansjlachmann/goeasyerp/discussions).
 - **Improve the documentation** in `docs/` and on [goeasyerp.org/docs](https://goeasyerp.org/docs/).
-- **Translate.** The interface is in English, Danish and Norwegian (`translations/en-US`, `da-DK`, `nb-NO`). A new language is a welcome contribution.
+- **Translate.** The interface is in English, Danish and Norwegian (`translations/en-US`, `da-DK`, `nb-NO`). German and Swedish (`de-DE`, `sv-SE`) are in beta: every text is there, and native speakers with accounting knowledge are welcome to review them — the lists are in `docs/translation-review/`, the agreed terms in `docs/translation-glossary.md`. A new language is a welcome contribution.
 - **Write code.** The issues labelled [good first issue](https://github.com/hansjlachmann/goeasyerp/labels/good%20first%20issue) are small and well described.
 
 ## Before you start
@@ -67,7 +67,7 @@ TEST_POSTGRES_DSN='postgres://openerp:openerp@localhost:5432/go_test?sslmode=dis
 - Keep a pull request to one topic, and keep it small where you can.
 - Describe what it changes and why, and add a screenshot for changes to the interface.
 - Every function must work from the keyboard, without a mouse.
-- New interface texts need an entry in all three languages. Write the English text, and leave the Danish and Norwegian entries for a reviewer if you don't speak them.
+- New interface texts need an entry in English, Danish and Norwegian, and should have one in German and Swedish too. Write the English text, and leave the other languages for a reviewer if you don't speak them; while German and Swedish are in beta, a text missing there is shown in English.
 - Commit messages follow [Conventional Commits](https://www.conventionalcommits.org/): `feat: …`, `fix: …`, `docs: …`. The release notes are made from them.
 
 ## Original work only
