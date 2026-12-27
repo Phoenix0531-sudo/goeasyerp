@@ -29,6 +29,22 @@ func TestRequestInputCancel(t *testing.T) {
 	if got := RequestInput("Filter", fields); got == nil || got["code"] != "ABC" {
 		t.Errorf("OK gave %v", got)
 	}
+	// a field the answer leaves out takes its default (a program through the job API); one sent
+	// blank stays blank, and {} is still Cancel
+	withDefault := []InputField{
+		{Name: "code", Label: "Code", Type: "text", Required: true},
+		{Name: "expires_at", Label: "Expires", Type: "date", Default: "2027-12-27"},
+		{Name: "description", Label: "Description", Type: "text", Default: "Token"},
+	}
+	answer(map[string]string{"code": "ABC", "description": ""})
+	got := RequestInput("Token", withDefault)
+	if got == nil || got["code"] != "ABC" || got["expires_at"] != "2027-12-27" || got["description"] != "" {
+		t.Errorf("answer without the date gave %v", got)
+	}
+	answer(map[string]string{})
+	if got := RequestInput("Token", withDefault); got != nil {
+		t.Errorf("Cancel with defaults gave %v, want nil", got)
+	}
 	answer(map[string]string{"_ok": "1"}) // OK on a dialog without fields
 	if got := RequestInput("Confirm", nil); got == nil {
 		t.Error("OK without fields gave nil")

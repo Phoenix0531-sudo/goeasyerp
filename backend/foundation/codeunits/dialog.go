@@ -584,12 +584,28 @@ func (d *Dialog) requestInput(title string, fields []InputField, dataItems []Req
 		if len(values) == 0 || !d.stillAllowed() {
 			return nil
 		}
-		return values
+		return withDefaults(values, fields)
 	case <-d.ctx.Done():
 		return nil
 	case <-time.After(wait):
 		return nil
 	}
+}
+
+// withDefaults gives a field the answer leaves out its default: the browser sends every field,
+// a program through the job API may send only those it changes. A field sent blank stays blank,
+// and an empty answer is still Cancel (checked before).
+func withDefaults(values map[string]string, fields []InputField) map[string]string {
+	for _, field := range fields {
+		if field.Default == "" || field.Type == "upload" {
+			continue
+		}
+		_, sent := values[field.Name]
+		if !sent {
+			values[field.Name] = field.Default
+		}
+	}
+	return values
 }
 
 // RunPage asks the frontend to open a page (a list, filtered, with a record selected) and

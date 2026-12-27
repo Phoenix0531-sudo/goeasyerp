@@ -179,7 +179,7 @@ list to work on, as a list page does (a journal's batch, the documents to batch-
    - `request_input` (a request page or a choice; `data.fields` describes the fields):
      `{"confirm_id": "…", "values": {"<field>": "<value>"}}` — dates `YYYY-MM-DD`, choices by
      their number from 1, a data item's filters as `"filters:<data item>"`, a printed report's
-     output as `"_output": "pdf"`; `{}` cancels;
+     output as `"_output": "pdf"`; a field left out takes its `default`; `{}` cancels;
    - `run_page` (the routine opens a page and waits): `{"confirm_id": "…", "values": {"action": "LookupCancel"}}`.
    A question not answered within 5 minutes is answered No.
 4. The last event has `"completed": true`: with `error` when the run failed (nothing it did is
