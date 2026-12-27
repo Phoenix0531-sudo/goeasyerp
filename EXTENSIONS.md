@@ -55,7 +55,7 @@ goeasyerp-loyalty/                       # the app's repository
 │   ├── custom/
 │   │   ├── tables/50000-loyalty-tier.yaml    # the app's own tables
 │   │   └── pages/50000-loyalty-tiers.yaml    # the app's own pages
-│   ├── translations/<language>/*.yaml   # the app's texts (en-US, nb-NO, da-DK)
+│   ├── translations/<language>/*.yaml   # the app's texts (en-US, nb-NO, da-DK; de-DE, sv-SE optional)
 │   ├── go.mod                           # the app's Go module (business logic)
 │   └── *.go                             # func Register() and the logic
 └── .github/workflows/ci.yml             # builds and tests the app against the base release
@@ -236,9 +236,10 @@ items:
 The app's captions and messages, written like the base application's — `tables.yaml`
 (`tables.<table>.caption`, `tables.<table>.fields.<field>`, `tables.<table>.options.<field>.<value>`),
 `pages.yaml` (`pages.<page>.caption`), `common.yaml` (`common.actions.<action>`,
-`common.sections.<section>`, `common.menu.<entry>`), `messages.yaml` — in every language of the
-base application (en-US, nb-NO, da-DK). Keys are the names in lower case with every run of other
-characters one `_` ("Loyalty Tiers" → `loyalty_tiers`). They are copied next to the base's texts
+`common.sections.<section>`, `common.menu.<entry>`), `messages.yaml` — in en-US, nb-NO and
+da-DK, which every app must have. German (de-DE) and Swedish (sv-SE) are optional: an app may
+bring them, and a text it does not have in them is shown in English. Keys are the names in
+lower case with every run of other characters one `_` ("Loyalty Tiers" → `loyalty_tiers`). They are copied next to the base's texts
 as files of their own (`<prefix>-<file>.yaml`). An app only adds texts: a key the base
 application or another app already has is refused, as is a language the base application does
 not have.
@@ -250,11 +251,12 @@ go run ./tools/extmerge --check-texts --core backend/definitions --translations 
   --extensions ../my-app            # in the base repository; --json for tools
 ```
 
-It merges the app as a build does (writing nothing) and lists, per language and file, every text
+It merges the app as a build does (writing nothing) and lists, per required language (en-US,
+nb-NO, da-DK) and file, every text
 the app's definitions need and the base (or an app it depends on) does not have — its tables'
 captions, the fields and option values it adds, its pages' captions and calculated fields, the
 actions, sections and menu entries it adds — and every message the app has in one language but
-not in another, each with what needs it and YAML to paste (the app's text in another language as
+not in a required one, each with what needs it and YAML to paste (the app's text in another language as
 the suggestion, to translate). Keys of its caption files that nothing needs are warnings (a
 misspelt key). It fails while a text is missing; an installation's build only warns, and the
 pages show the names instead. The template's CI runs it.

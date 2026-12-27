@@ -108,6 +108,29 @@ func TestCheckTextsCompleteAndUnused(t *testing.T) {
 	}
 }
 
+// German and Swedish texts are optional for apps: an app without them passes, and a message the
+// app has in German only is needed in the required languages, never the other way round
+func TestCheckTextsOptionalLanguages(t *testing.T) {
+	dir, opts := twoApps(t, rewardsApp)
+	for _, lang := range []string{"de-DE", "sv-SE"} {
+		writeFile(t, filepath.Join(dir, "translations", lang, "tables.yaml"), "tables:\n  customer:\n    caption: Kunde\n")
+	}
+	loyalty := filepath.Join(dir, "apps", "loyalty")
+	writeFile(t, filepath.Join(loyalty, "translations", "de-DE", "messages.yaml"), "messages:\n  LP_HELLO: Hallo\n")
+
+	keys, _ := missingKeys(t, opts)
+	for _, key := range keys {
+		if strings.HasPrefix(key, "de-DE ") || strings.HasPrefix(key, "sv-SE ") {
+			t.Errorf("listed in an optional language: %s", key)
+		}
+	}
+	for _, want := range []string{"en-US messages.LP_HELLO", "nb-NO messages.LP_HELLO", "nb-NO tables.lp_tier.caption"} {
+		if !has(keys, want) {
+			t.Errorf("not listed: %s (got %v)", want, keys)
+		}
+	}
+}
+
 // Option values, actions (also menu items), sections and menu entries the app adds; a text the
 // base has already (an existing section) is not needed again
 func TestTextNeeds(t *testing.T) {

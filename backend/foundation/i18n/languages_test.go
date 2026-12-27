@@ -73,3 +73,36 @@ func TestLanguages(t *testing.T) {
 		}
 	}
 }
+
+// The language picker marks the languages whose texts are not complete
+func TestPickerName(t *testing.T) {
+	if got := (Language{Name: "Dansk", Complete: true}).PickerName(); got != "Dansk" {
+		t.Errorf("complete: %q", got)
+	}
+	if got := (Language{Name: "Deutsch"}).PickerName(); got != "Deutsch (beta)" {
+		t.Errorf("not complete: %q", got)
+	}
+}
+
+// Apps must bring their texts in en-US, nb-NO and da-DK; German and Swedish are optional, also
+// once their base texts are complete
+func TestAppLanguages(t *testing.T) {
+	got := AppLanguages()
+	want := []string{"en-US", "da-DK", "nb-NO"}
+	if len(got) != len(want) {
+		t.Fatalf("app languages %v, want %v", got, want)
+	}
+	for i := range want {
+		if got[i] != want[i] {
+			t.Errorf("app languages %v, want %v", got, want)
+		}
+	}
+	for _, code := range []string{"de-DE", "SV-SE", "fr-FR"} {
+		if AppTextsRequired(code) {
+			t.Errorf("%s: app texts required", code)
+		}
+	}
+	if !AppTextsRequired("NB-NO") {
+		t.Error("NB-NO: app texts not required")
+	}
+}

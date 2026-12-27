@@ -81,11 +81,12 @@ func checkAppTexts(ext *apps.App, dir, mergedDefs, mergedTranslations string) (*
 	if err != nil {
 		return nil, err
 	}
-	// the texts are required in the languages whose texts are complete; a language still being
-	// translated shows the default language's text where it has none
+	// the texts are required in the languages every app must bring them in (i18n AppTexts); in
+	// the others they are optional, and a text the app does not have shows the default
+	// language's
 	languages := make([]string, 0, len(merged))
 	for lang := range merged {
-		if !i18n.LanguageComplete(lang) {
+		if !i18n.AppTextsRequired(lang) {
 			continue
 		}
 		languages = append(languages, lang)

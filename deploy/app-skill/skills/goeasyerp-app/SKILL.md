@@ -46,9 +46,10 @@ decide when they differ from this skill.
 - **The prefix goes on the app's names**: `lx_points` (a field on another table),
   `LX_Loyalty_Tier` (a table), `LX Loyalty Tiers` (a page), `LxAddPoints` (a function),
   `LX_TIER_CLOSED` (a message). Fields of the app's own tables need none.
-- **Every text in every language**: en-US, nb-NO and da-DK, in `translations/<language>/`. Never
-  put a text the user sees into Go code. Tell the user which translations you wrote so that a
-  speaker can check them.
+- **Every text in every required language**: en-US, nb-NO and da-DK, in
+  `translations/<language>/`. German (de-DE) and Swedish (sv-SE) are optional: write them only
+  when the user asks; a text missing there is shown in English. Never put a text the user sees
+  into Go code. Tell the user which translations you wrote so that a speaker can check them.
 - **Never edit generated code** (`backend/generated/`, `backend/installedapps/`, `go.work`) and
   never commit it.
 - **Check every error.** Go has no exceptions: an unchecked error is silently ignored.

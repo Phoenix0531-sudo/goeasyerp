@@ -46,7 +46,7 @@ The example the template starts with, **delivery zones**:
   a column of the Customer List.
 - Business logic (`app.go`): a blocked zone cannot be given to a customer, and a new sales order
   for a customer in a zone is to be shipped the zone's delivery days after its order date.
-- Texts in en-US, nb-NO and da-DK.
+- Texts in en-US, nb-NO and da-DK (German and Swedish are optional).
 
 ## Layout
 
@@ -58,7 +58,7 @@ The example the template starts with, **delivery zones**:
 | `tables/*.extend.yaml` | fields added to base tables |
 | `pages/*.extend.yaml` | fields, columns, sections and buttons added to base pages |
 | `menus/*.extend.yaml` | entries added to the main menu |
-| `translations/<language>/` | the app's texts — every language of the base (en-US, nb-NO, da-DK) |
+| `translations/<language>/` | the app's texts — required in en-US, nb-NO and da-DK; de-DE and sv-SE optional (English shown where missing) |
 | `go.mod`, `*.go` | the business logic: `Register()` and the triggers it registers |
 | `*_test.go` | the app's tests (`backend/apptest`: a company of their own, with demo data if asked) |
 | `.github/workflows/ci.yml` | builds and tests the app against the base release in `BASE_VERSION` |

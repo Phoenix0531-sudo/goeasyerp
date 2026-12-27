@@ -647,7 +647,7 @@ func (h *AuthHandler) SetCompany(c *fiber.Ctx) error {
 func (h *AuthHandler) GetLanguages(c *fiber.Ctx) error {
 	languages := []map[string]string{}
 	for _, l := range i18n.Languages() {
-		languages = append(languages, map[string]string{"code": l.Code, "name": l.Name})
+		languages = append(languages, map[string]string{"code": l.Code, "name": l.PickerName()})
 	}
 
 	response := apitypes.NewSuccessResponse(languages)
