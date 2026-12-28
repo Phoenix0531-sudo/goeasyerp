@@ -99,6 +99,7 @@ const (
 	ErrChangeLogSuperOnly       ErrorCode = "ERR_CHANGE_LOG_SUPER_ONLY"
 	ErrChangeLogFieldUnknown    ErrorCode = "ERR_CHANGE_LOG_FIELD_UNKNOWN"
 	ErrRolesSuperOnly           ErrorCode = "ERR_ROLES_SUPER_ONLY"
+	ErrDemoRoleParameter        ErrorCode = "ERR_DEMO_ROLE_PARAMETER"
 	ErrMemberSuperOnly          ErrorCode = "ERR_MEMBER_SUPER_ONLY"
 	ErrMemberAllSuperOnly       ErrorCode = "ERR_MEMBER_ALL_SUPER_ONLY"
 	ErrUserSuperOnly            ErrorCode = "ERR_USER_SUPER_ONLY"
@@ -944,6 +945,12 @@ func CompanySuperOnly() *AppError {
 // SUPER in all companies changes them
 func RolesSuperOnly() *AppError {
 	return raised(&AppError{Code: ErrRolesSuperOnly})
+}
+
+// DemoRoleParameter: the Create Demo Role routine's parameter is not a role it may write (SUPER,
+// or more than one code)
+func DemoRoleParameter(parameter string) *AppError {
+	return raised(&AppError{Code: ErrDemoRoleParameter, Params: []string{parameter}})
 }
 
 // MemberSuperOnly: a role in a company is given or removed only by a user who is SUPER there

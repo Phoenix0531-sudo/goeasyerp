@@ -733,6 +733,8 @@ messages:
   GL_CHECK_CHECKING: "Kontrollerar redovisningstransaktionerna..."
   GL_CHECK_OK: "Redovisningen balanserar: %1 redovisningstransaktioner och %2 redovisningsregister har kontrollerats, inga problem hittades."
   SECURITY_CHECK_OK: "%1 säkerhetshändelser har kontrollerats, inget att rapportera."
+  DEMO_ROLE_DONE: "Roll %1: %2 behörigheter (%3 tillagda, %4 ändrade, %5 borttagna)."
+  DEMO_ROLE_DESCRIPTION: "Besökare i demon (skapad av rutin 913)"
   SECURITY_CHECK_TITLE: "Säkerhetshändelser"
   SECURITY_CHECK_EVENTS: "Spärrningar, felaktiga installationstoken och ändringar från andra webbplatser"
   SECURITY_CHECK_REFUSALS: "Användare med %1 eller fler nekade förfrågningar"

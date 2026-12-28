@@ -274,6 +274,8 @@ codeunits:
     caption: "AI Agent Run"
   "912":
     caption: "AI Agent Run Cleanup"
+  "913":
+    caption: "Create Demo Role"
   "906":
     caption: "Posting Preview"
   "907":

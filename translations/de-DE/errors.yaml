@@ -37,6 +37,7 @@ errors:
   ERR_OWN_USER_ROWS_ONLY: "%1 des Benutzers %2 kann nur von diesem Benutzer oder einem Benutzer mit der Rolle SUPER geändert werden."
   ERR_NO_COMPANY_ACCESS: "Benutzer %1 hat keinen Zugriff auf einen Mandanten. Bitten Sie einen Administrator um eine Rolle in einem Mandanten."
   ERR_ROLES_SUPER_ONLY: "Nur ein Benutzer mit der Rolle SUPER in allen Mandanten darf Rollen und ihre Berechtigungen ändern."
+  ERR_DEMO_ROLE_PARAMETER: "Der Parameter \"%1\" ist keine Rolle, die diese Routine schreiben kann. Geben Sie einen Rollencode an (leer: DEMO); SUPER wird nie geschrieben."
   ERR_MEMBER_SUPER_ONLY: "Nur ein Benutzer mit der Rolle SUPER im Mandanten %1 darf darin Rollen vergeben oder entziehen."
   ERR_MEMBER_ALL_SUPER_ONLY: "Nur ein Benutzer mit der Rolle SUPER in allen Mandanten darf Rollen für alle Mandanten vergeben oder entziehen."
   ERR_USER_SUPER_ONLY: "Benutzer %1 kann nur von einem Benutzer geändert werden, der in jedem Mandanten, in dem %1 Rollen hat, die Rolle SUPER hat."

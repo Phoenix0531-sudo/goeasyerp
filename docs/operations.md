@@ -832,6 +832,35 @@ The one-computer trial keeps the same settings in `.env` next to its `docker-com
 - **A user's password**: a SUPER user sets a new one on the User card — the user's sessions end
   (S22); the user changes it again with Change Password.
 
+## A demo installation: the visitor role
+
+A public demo should never let visitors sign in as SUPER: a SUPER user can make users, change
+passwords, rename or delete companies, enter SMTP details and set up jobs. Give the visitors'
+user a role made for them instead, with routine 913 **Create Demo Role**. It is not in the main
+menu; run it from the Job Queue:
+
+1. Sign in as a user who is SUPER in all companies.
+2. Job Queue → New: Object Type to Run *Routine*, Object ID to Run *913*, Recurrence *Once*,
+   Parameter the role's code (blank: `DEMO`; `SUPER` is refused). Run it (F9).
+3. The role gets:
+   - Read, Insert, Modify and Delete on every company table that is not protected;
+   - Read on the shared tables every user needs (languages, menus, objects, themes, printer
+     selections) and on the Job Queue log and refused postings;
+   - nothing on the protected tables (users, roles, permissions, companies, API tokens, apps,
+     Job Queue, SMTP Setup, AI, change log, security events);
+   - Execute on every report and routine, except the reports that delete entries for good (date
+     compression) and the routines for demo data, SIFT and G/L checks, the outside report runner,
+     test e-mail, security event alerts, API tokens, AI agents and this routine.
+4. Give the visitors' user the role in all companies (User Members, blank company) and take its
+   SUPER membership away — keep another user who is SUPER for administration.
+
+The role belongs to the routine: each run makes its permissions match what the routine decides
+(rows added, changed and removed), so changes made to the role by hand do not survive the next
+run. Run it again after an upgrade (Run on the same Job Queue entry) to pick up new tables,
+reports and routines.
+
+Do not enter real SMTP details in a demo: visitors may send documents by e-mail.
+
 ## When something goes wrong (incidents)
 
 Keep what shows what happened: do not delete logs or the database first. The records are the

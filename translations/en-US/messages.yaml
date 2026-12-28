@@ -733,6 +733,8 @@ messages:
   GL_CHECK_CHECKING: "Checking the G/L entries..."
   GL_CHECK_OK: "The G/L balances: %1 G/L entries and %2 G/L registers checked, no problems found."
   SECURITY_CHECK_OK: "%1 security events checked, nothing to report."
+  DEMO_ROLE_DONE: "Role %1: %2 permissions (%3 added, %4 changed, %5 removed)."
+  DEMO_ROLE_DESCRIPTION: "Visitors of the demo (made by routine 913)"
   SECURITY_CHECK_TITLE: "Security events"
   SECURITY_CHECK_EVENTS: "Lockouts, wrong setup tokens and changes from other web sites"
   SECURITY_CHECK_REFUSALS: "Users with %1 or more refused requests"

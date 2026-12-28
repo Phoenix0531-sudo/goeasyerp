@@ -274,6 +274,8 @@ codeunits:
     caption: "KI-Agent-Ausführung"
   "912":
     caption: "KI-Agent-Ausführungen bereinigen"
+  "913":
+    caption: "Demorolle erstellen"
   "906":
     caption: "Buchungsvorschau"
   "907":

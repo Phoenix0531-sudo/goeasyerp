@@ -733,6 +733,8 @@ messages:
   GL_CHECK_CHECKING: "Sachposten werden geprüft..."
   GL_CHECK_OK: "Die Sachkonten sind ausgeglichen: %1 Sachposten und %2 Sachkontenjournale geprüft, keine Probleme gefunden."
   SECURITY_CHECK_OK: "%1 Sicherheitsereignisse geprüft, nichts zu melden."
+  DEMO_ROLE_DONE: "Rolle %1: %2 Berechtigungen (%3 hinzugefügt, %4 geändert, %5 entfernt)."
+  DEMO_ROLE_DESCRIPTION: "Besucher der Demo (erstellt von Routine 913)"
   SECURITY_CHECK_TITLE: "Sicherheitsereignisse"
   SECURITY_CHECK_EVENTS: "Sperren, falsche Einrichtungstoken und Änderungen von anderen Websites"
   SECURITY_CHECK_REFUSALS: "Benutzer mit %1 oder mehr abgelehnten Anfragen"

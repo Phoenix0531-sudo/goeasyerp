@@ -274,6 +274,8 @@ codeunits:
     caption: "AI-agentkørsel"
   "912":
     caption: "Oprydning af AI-agentkørsler"
+  "913":
+    caption: "Opret demorolle"
   "906":
     caption: "Vis bogføring"
   "907":

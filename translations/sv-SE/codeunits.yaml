@@ -274,6 +274,8 @@ codeunits:
     caption: "AI-agentkörning"
   "912":
     caption: "Rensa AI-agentkörningar"
+  "913":
+    caption: "Skapa demoroll"
   "906":
     caption: "Förhandsgranskning av bokföring"
   "907":
