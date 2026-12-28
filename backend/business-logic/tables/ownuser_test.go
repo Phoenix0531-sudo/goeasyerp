@@ -15,7 +15,7 @@ import (
 )
 
 // Users change their own record (name, language …), but not what decides how they log in: their
-// Kind, API Only, Active and password stay as an administrator set them. Change Password (the
+// Kind, API Only, Active, Expires At and password stay as an administrator set them. Change Password (the
 // server's own write) still changes the password.
 func TestOwnSecurityFields(t *testing.T) {
 	db := newTestDB(t)
@@ -68,6 +68,9 @@ func TestOwnSecurityFields(t *testing.T) {
 		"API Only": func(u *gtables.User) { u.Api_only = true },
 		"Kind":     func(u *gtables.User) { u.Kind = gtables.User_Kind.APIOnly },
 		"password": func(u *gtables.User) { u.Password_hash = types.NewText("$2a$10$chosen") },
+		"Expires At": func(u *gtables.User) {
+			u.Expires_at = types.NewDateTime(2099, 1, 1, 0, 0, 0)
+		},
 	}
 	for field, change := range changes {
 		u, ok := own("CLERK", change)

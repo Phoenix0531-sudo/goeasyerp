@@ -6,6 +6,7 @@ import (
 
 	"github.com/gofiber/fiber/v2"
 	"github.com/hansjlachmann/goeasyerp/backend/api/middleware"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/database"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/session"
 	gtables "github.com/hansjlachmann/goeasyerp/backend/generated/tables"
@@ -36,7 +37,7 @@ func NewUserCheck(db *sql.DB, dbType database.DBType) middleware.UserCheck {
 	return func(userID string) (time.Time, bool, bool) {
 		var user gtables.User
 		user.InitWithDBType(db, "", dbType)
-		if !user.Get(userID) || !user.Active {
+		if !user.Get(userID) || !tables.UserCanWork(&user) {
 			return time.Time{}, false, false
 		}
 		browser := !user.Api_only && user.Kind == gtables.User_Kind.Person
@@ -50,7 +51,7 @@ func NewAccessReader(db *sql.DB, dbType database.DBType) func(userID, company st
 	return func(userID, company string) (bool, bool, map[string]session.TablePermission, bool) {
 		var user gtables.User
 		user.InitWithDBType(db, "", dbType)
-		if !user.Get(userID) || !user.Active {
+		if !user.Get(userID) || !tables.UserCanWork(&user) {
 			return false, false, nil, false
 		}
 		hasRoles, isSuper, perms := session.LoadPermissions(db, dbType, userID, company)

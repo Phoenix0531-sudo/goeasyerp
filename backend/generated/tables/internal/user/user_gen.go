@@ -24,6 +24,7 @@
 //	OnValidate_Sessions_valid_from(rec *gtables.User) error
 //	OnValidate_Api_only(rec *gtables.User) error
 //	OnValidate_Kind(rec *gtables.User) error
+//	OnValidate_Expires_at(rec *gtables.User) error
 //
 // A protected table: CheckWrite(rec *gtables.User, change tables.ChangeType) error of the
 // base application's logic decides about every write, also without triggers (checkWrite).
@@ -84,6 +85,7 @@ type User struct {
 	Sessions_valid_from types.DateTime `db:"sessions_valid_from"`
 	Api_only            bool           `db:"api_only"`
 	Kind                UserKind       `db:"kind"`
+	Expires_at          types.DateTime `db:"expires_at"`
 
 	// Internal context (set by Init)
 	db      database.Executor
@@ -153,6 +155,7 @@ var User_FieldNo = struct {
 	Sessions_valid_from int
 	Api_only            int
 	Kind                int
+	Expires_at          int
 }{
 	User_id:             1,
 	User_name:           2,
@@ -166,6 +169,7 @@ var User_FieldNo = struct {
 	Sessions_valid_from: 10,
 	Api_only:            11,
 	Kind:                12,
+	Expires_at:          13,
 }
 
 // FieldNo returns the number of a field (FieldNo), 0 for an unknown field
@@ -526,7 +530,8 @@ func GetUserTableSchema() string {
 		last_login TEXT,
 		sessions_valid_from TEXT,
 		api_only INTEGER,
-		kind INTEGER CHECK (kind >= 0 AND kind <= 2)
+		kind INTEGER CHECK (kind >= 0 AND kind <= 2),
+		expires_at TEXT
 	`
 }
 
@@ -544,7 +549,8 @@ func GetUserPostgresTableSchema() string {
 		last_login TIMESTAMP,
 		sessions_valid_from TIMESTAMP,
 		api_only BOOLEAN,
-		kind INTEGER CHECK (kind >= 0 AND kind <= 2)
+		kind INTEGER CHECK (kind >= 0 AND kind <= 2),
+		expires_at TIMESTAMP
 	`
 }
 
@@ -1637,6 +1643,7 @@ func (t *User) Init() {
 	t.Sessions_valid_from = *new(types.DateTime)
 	t.Api_only = *new(bool)
 	t.Kind = 0
+	t.Expires_at = *new(types.DateTime)
 	t.applyDefaults()
 }
 
@@ -1723,6 +1730,8 @@ func (t *User) fieldRef(i int) any {
 		return &t.Api_only
 	case 11:
 		return &t.Kind
+	case 12:
+		return &t.Expires_at
 	}
 	return nil
 }
@@ -1904,6 +1913,20 @@ var userFields = &tables.TableFields{
 			Kind:    tables.KindOption,
 			Trigger: "OnValidate_Kind",
 			Options: []string{"Person", "API Only", "AI Agent"},
+		},
+		{
+			Info: tables.FieldInfo{
+				No:         13,
+				Name:       "expires_at",
+				Type:       tables.FieldTypeDateTime,
+				Length:     0,
+				Required:   false,
+				Editable:   true,
+				PrimaryKey: false,
+				FlowField:  false,
+			},
+			Kind:    tables.KindDateTime,
+			Trigger: "OnValidate_Expires_at",
 		},
 	},
 }

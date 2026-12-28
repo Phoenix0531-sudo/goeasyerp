@@ -64,6 +64,7 @@ var demoRoleDeniedRoutines = map[int]bool{
 	AIAgentRunID:           true,
 	AIAgentRunCleanupID:    true,
 	DemoRoleID:             true,
+	DeleteExpiredUsersID:   true,
 }
 
 func init() {

@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/hansjlachmann/goeasyerp/backend/api/middleware"
+	"github.com/hansjlachmann/goeasyerp/backend/business-logic/tables"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/database"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/session"
 	"github.com/hansjlachmann/goeasyerp/backend/foundation/types"
@@ -46,7 +47,7 @@ func NewAPITokens(db *sql.DB, dbType database.DBType) *middleware.APITokens {
 				Name:     user.User_name.String(),
 				Language: user.Language.String(),
 				Menu:     user.Menu.String(),
-				Active:   user.Active,
+				Active:   tables.UserCanWork(&user),
 				AIAgent:  user.Kind == gtables.User_Kind.AIAgent,
 				Super:    member.FindFirst(),
 			}, true

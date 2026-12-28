@@ -254,6 +254,7 @@ tables:
       password: "Passord"
       last_login: "Siste pålogging"
       sessions_valid_from: "Økter gyldige fra"
+      expires_at: "Utløper"
       api_only: "Bare API"
       kind: "Type"
     options:
@@ -7245,6 +7246,7 @@ tables:
         ai_agent_refused: "KI-agent avvist"
         ai_agent_limit: "KI-agent nådde grense"
         data_exported: "Data eksportert"
+        demo_user_created: "Demobruker opprettet"
   api_endpoint:
     caption: "API-endepunkt"
     fields:

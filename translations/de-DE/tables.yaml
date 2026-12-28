@@ -254,6 +254,7 @@ tables:
       password: "Kennwort"
       last_login: "Letzte Anmeldung"
       sessions_valid_from: "Sitzungen gültig ab"
+      expires_at: "Läuft ab am"
       api_only: "Nur API"
       kind: "Art"
     options:
@@ -7245,6 +7246,7 @@ tables:
         ai_agent_refused: "KI-Agent abgelehnt"
         ai_agent_limit: "KI-Agent-Limit"
         data_exported: "Daten exportiert"
+        demo_user_created: "Demobenutzer erstellt"
   api_endpoint:
     caption: "API-Endpunkt"
     fields:

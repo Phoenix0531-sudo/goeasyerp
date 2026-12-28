@@ -100,6 +100,8 @@ const (
 	ErrChangeLogFieldUnknown    ErrorCode = "ERR_CHANGE_LOG_FIELD_UNKNOWN"
 	ErrRolesSuperOnly           ErrorCode = "ERR_ROLES_SUPER_ONLY"
 	ErrDemoRoleParameter        ErrorCode = "ERR_DEMO_ROLE_PARAMETER"
+	ErrDemoSignupUnavailable    ErrorCode = "ERR_DEMO_SIGNUP_UNAVAILABLE"
+	ErrDemoSignupOff            ErrorCode = "ERR_DEMO_SIGNUP_OFF"
 	ErrMemberSuperOnly          ErrorCode = "ERR_MEMBER_SUPER_ONLY"
 	ErrMemberAllSuperOnly       ErrorCode = "ERR_MEMBER_ALL_SUPER_ONLY"
 	ErrUserSuperOnly            ErrorCode = "ERR_USER_SUPER_ONLY"
@@ -951,6 +953,17 @@ func RolesSuperOnly() *AppError {
 // or more than one code)
 func DemoRoleParameter(parameter string) *AppError {
 	return raised(&AppError{Code: ErrDemoRoleParameter, Params: []string{parameter}})
+}
+
+// DemoSignupUnavailable: a demo user cannot be made — the reason (template user missing, without
+// roles or SUPER) is for the server's log, the visitor sees only that it does not work now
+func DemoSignupUnavailable(reason string) *AppError {
+	return raised(&AppError{Code: ErrDemoSignupUnavailable, Params: []string{reason}})
+}
+
+// DemoSignupOff: the installation makes no demo users (DEMO_SIGNUP not set)
+func DemoSignupOff() *AppError {
+	return raised(&AppError{Code: ErrDemoSignupOff})
 }
 
 // MemberSuperOnly: a role in a company is given or removed only by a user who is SUPER there

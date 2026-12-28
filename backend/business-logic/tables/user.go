@@ -55,7 +55,7 @@ func (userLogic) CheckWrite(rec *gtables.User, change ftables.ChangeType) error 
 }
 
 // checkOwnSecurityFields: users change their own record, but not what decides how they log in —
-// Kind, API Only, Active, the password — unless they may administer themselves like another user
+// Kind, API Only, Active, Expires At, the password — unless they may administer themselves like another user
 // (SUPER wherever they have roles). Their password they change with Change Password, which
 // asks for the current one (the server's own write).
 func checkOwnSecurityFields(rec *gtables.User, change ftables.ChangeType) error {
@@ -67,7 +67,7 @@ func checkOwnSecurityFields(rec *gtables.User, change ftables.ChangeType) error 
 		return nil
 	}
 	changed := rec.Kind != xRec.Kind || rec.Api_only != xRec.Api_only || rec.Active != xRec.Active ||
-		rec.Password_hash != xRec.Password_hash
+		rec.Password_hash != xRec.Password_hash || !rec.Expires_at.Equal(xRec.Expires_at)
 	if !changed {
 		return nil
 	}
@@ -75,6 +75,23 @@ func checkOwnSecurityFields(rec *gtables.User, change ftables.ChangeType) error 
 		return nil
 	}
 	return apperrors.UserOwnSecurityFields()
+}
+
+// UserCanWork reports whether a user may log in and work: active, and not expired (Expires At
+// blank, or still to come)
+func UserCanWork(user *gtables.User) bool {
+	if !user.Active {
+		return false
+	}
+	return !UserExpired(user, time.Now())
+}
+
+// UserExpired reports whether a user's Expires At has come by now (blank: never)
+func UserExpired(user *gtables.User, now time.Time) bool {
+	if user.Expires_at.IsZero() {
+		return false
+	}
+	return !now.Before(user.Expires_at.Time)
 }
 
 // OnInsert keeps Kind and API Only in step. The sessions of an earlier user with the same ID are

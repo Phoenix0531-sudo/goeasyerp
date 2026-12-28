@@ -276,6 +276,8 @@ codeunits:
     caption: "Opprydding av KI-agentkjøringer"
   "913":
     caption: "Opprett demorolle"
+  "914":
+    caption: "Slett utløpte brukere"
   "906":
     caption: "Forhåndsvis bokføring"
   "907":

@@ -38,6 +38,8 @@ errors:
   ERR_NO_COMPANY_ACCESS: "User %1 has no access to any company. Ask an administrator for a role in a company."
   ERR_ROLES_SUPER_ONLY: "Only a user with the role SUPER in all companies may change roles and their permissions."
   ERR_DEMO_ROLE_PARAMETER: "The parameter \"%1\" is not a role this routine can write. Give one role code (blank: DEMO); SUPER is never written."
+  ERR_DEMO_SIGNUP_UNAVAILABLE: "Demo users cannot be created at the moment. Please try again later."
+  ERR_DEMO_SIGNUP_OFF: "This installation does not create demo users."
   ERR_MEMBER_SUPER_ONLY: "Only a user with the role SUPER in company %1 may give or remove roles in it."
   ERR_MEMBER_ALL_SUPER_ONLY: "Only a user with the role SUPER in all companies may give or remove roles for all companies."
   ERR_USER_SUPER_ONLY: "User %1 can be changed only by a user with the role SUPER in every company where %1 has roles."

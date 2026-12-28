@@ -43,6 +43,10 @@ page:
           width: 180
           caption: Last Login
 
+        - source: expires_at
+          visible: true
+          width: 180
+
         - source: created_at
           visible: true
           width: 180

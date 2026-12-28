@@ -38,6 +38,8 @@ errors:
   ERR_NO_COMPANY_ACCESS: "Användaren %1 har inte åtkomst till något företag. Be en administratör om en roll i ett företag."
   ERR_ROLES_SUPER_ONLY: "Endast en användare med rollen SUPER i alla företag får ändra roller och deras behörigheter."
   ERR_DEMO_ROLE_PARAMETER: "Parametern \"%1\" är inte en roll som den här rutinen kan skriva. Ange en rollkod (tom: DEMO); SUPER skrivs aldrig."
+  ERR_DEMO_SIGNUP_UNAVAILABLE: "Demoanvändare kan inte skapas just nu. Försök igen senare."
+  ERR_DEMO_SIGNUP_OFF: "Den här installationen skapar inga demoanvändare."
   ERR_MEMBER_SUPER_ONLY: "Endast en användare med rollen SUPER i företaget %1 får tilldela eller ta bort roller där."
   ERR_MEMBER_ALL_SUPER_ONLY: "Endast en användare med rollen SUPER i alla företag får tilldela eller ta bort roller för alla företag."
   ERR_USER_SUPER_ONLY: "Användaren %1 kan endast ändras av en användare med rollen SUPER i varje företag där %1 har roller."

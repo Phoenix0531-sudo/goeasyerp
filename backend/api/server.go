@@ -131,6 +131,12 @@ func (s *Server) Setup() {
 			"service": "goeasyerp-api",
 		})
 	})
+	// Demo sign-up (DEMO_SIGNUP, a demo installation only): no login, its own limits and
+	// cross-site rule (handlers/demosignup.go) — before the global limit, the cross-site check
+	// and the login, which would refuse a visitor of the web site
+	demoSignup := handlers.NewDemoSignupHandler(s.db, s.dbType, handlers.DemoSignupConfigFromEnv())
+	s.app.Options("/api/demo/users", demoSignup.Preflight)
+	s.app.Post("/api/demo/users", middleware.NoCompressedBodies(), demoSignup.CreateDemoUser)
 	// the API is /api; any other path is not found before it reaches the limits, the login or
 	// the security log
 	s.app.Use(func(c *fiber.Ctx) error {

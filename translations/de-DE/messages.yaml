@@ -735,6 +735,7 @@ messages:
   SECURITY_CHECK_OK: "%1 Sicherheitsereignisse geprüft, nichts zu melden."
   DEMO_ROLE_DONE: "Rolle %1: %2 Berechtigungen (%3 hinzugefügt, %4 geändert, %5 entfernt)."
   DEMO_ROLE_DESCRIPTION: "Besucher der Demo (erstellt von Routine 913)"
+  EXPIRED_USERS_DELETED: "%1 abgelaufene Benutzer gelöscht."
   SECURITY_CHECK_TITLE: "Sicherheitsereignisse"
   SECURITY_CHECK_EVENTS: "Sperren, falsche Einrichtungstoken und Änderungen von anderen Websites"
   SECURITY_CHECK_REFUSALS: "Benutzer mit %1 oder mehr abgelehnten Anfragen"

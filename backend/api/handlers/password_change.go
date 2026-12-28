@@ -52,7 +52,7 @@ func (h *AuthHandler) ChangePassword(c *fiber.Ctx) error {
 	if !user.Get(types.NewCode(userID)) {
 		return c.Status(fiber.StatusNotFound).JSON(apitypes.NewErrorResponse(apperrors.UserNotFound().Message(language)))
 	}
-	if !user.Active {
+	if !tables.UserCanWork(&user) {
 		return c.Status(fiber.StatusUnauthorized).JSON(apitypes.NewErrorResponse(apperrors.UserInactive().Message(language)))
 	}
 	checkedHash := user.Password_hash
@@ -111,7 +111,7 @@ func (h *AuthHandler) savePassword(userID string, checkedHash, newHash types.Tex
 	}
 	current := gtables.NewUser(ftables.DBSource(tx, "", h.dbType)) // User is a global table
 	current.LockTable()
-	if !current.Get(types.NewCode(userID)) || !current.Active || current.Password_hash != checkedHash {
+	if !current.Get(types.NewCode(userID)) || !tables.UserCanWork(current) || current.Password_hash != checkedHash {
 		_ = ftables.Rollback(tx)
 		return false, 0, nil
 	}

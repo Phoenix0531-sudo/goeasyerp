@@ -119,6 +119,15 @@ table:
       db_name: kind
       options: ["Person", "API Only", "AI Agent"]
 
+    # a temporary user (a demo visitor): refused like an inactive user from this time on and
+    # deleted by routine 914 Delete Expired Users; blank: never expires
+    - name: expires_at
+      no: 13
+      type: types.DateTime
+      db_name: expires_at
+      caption: Expires At
+      description: From this time the user can no longer log in or work, and routine 914 deletes the user (blank never)
+
   keys:
     - name: Primary
       fields: [user_id]

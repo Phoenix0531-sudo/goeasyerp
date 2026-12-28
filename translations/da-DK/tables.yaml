@@ -254,6 +254,7 @@ tables:
       password: "Adgangskode"
       last_login: "Seneste login"
       sessions_valid_from: "Sessioner gyldige fra"
+      expires_at: "Udløber"
       api_only: "Kun API"
       kind: "Type"
     options:
@@ -7245,6 +7246,7 @@ tables:
         ai_agent_refused: "AI-agent afvist"
         ai_agent_limit: "AI-agent nåede grænse"
         data_exported: "Data eksporteret"
+        demo_user_created: "Demobruger oprettet"
   api_endpoint:
     caption: "API-slutpunkt"
     fields:

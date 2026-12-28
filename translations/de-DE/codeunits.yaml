@@ -276,6 +276,8 @@ codeunits:
     caption: "KI-Agent-Ausführungen bereinigen"
   "913":
     caption: "Demorolle erstellen"
+  "914":
+    caption: "Abgelaufene Benutzer löschen"
   "906":
     caption: "Buchungsvorschau"
   "907":

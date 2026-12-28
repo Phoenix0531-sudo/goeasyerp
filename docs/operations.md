@@ -861,6 +861,33 @@ reports and routines.
 
 Do not enter real SMTP details in a demo: visitors may send documents by e-mail.
 
+### Temporary demo users
+
+A demo can let each visitor make a user of their own instead of sharing one login: `POST
+/api/demo/users` (no login) makes the next user `DEMO1`, `DEMO2` … — the template user's ID with
+a number — with a random password, the template user's roles in the same companies, and **Expires
+At** one day ahead. It answers the user ID, password and expiry once; only the password's hash is
+stored. From Expires At the user can no longer log in, and API tokens and scheduled jobs of the
+user stop too. The data a visitor entered stays until the demo is reset.
+
+It is **off** unless the backend's environment turns it on — never set it on a production server:
+
+| Variable | Meaning |
+|---|---|
+| `DEMO_SIGNUP` | `true` turns it on |
+| `DEMO_SIGNUP_TEMPLATE_USER` | the user whose roles visitors get (default `DEMO`); refused while it has the role SUPER or no roles |
+| `DEMO_SIGNUP_ORIGINS` | web sites whose pages may call it, comma-separated (e.g. `https://example.com`); the demo itself always may |
+| `DEMO_SIGNUP_PER_ADDRESS` | users one client address makes an hour (default 3) |
+| `DEMO_SIGNUP_PER_HOUR` | users made an hour in all (default 100) |
+
+A web site calls it with a plain `fetch(url, {method: 'POST'})` — no body, no headers, no
+cookies — so the browser sends no preflight. Each user made is a Security Event *Demo User
+Created* with the client address.
+
+Schedule routine 914 **Delete Expired Users** in the Job Queue (e.g. every hour, as a user who is
+SUPER in all companies): it deletes the users whose Expires At has come, with their roles, tokens
+and preferences. Expires At is on the User card; users cannot change their own.
+
 ## When something goes wrong (incidents)
 
 Keep what shows what happened: do not delete logs or the database first. The records are the

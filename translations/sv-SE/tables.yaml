@@ -254,6 +254,7 @@ tables:
       password: "Lösenord"
       last_login: "Senaste inloggning"
       sessions_valid_from: "Sessioner giltiga från"
+      expires_at: "Upphör"
       api_only: "Endast API"
       kind: "Typ"
     options:
@@ -7245,6 +7246,7 @@ tables:
         ai_agent_refused: "AI-agent nekad"
         ai_agent_limit: "AI-agentgräns"
         data_exported: "Data exporterade"
+        demo_user_created: "Demoanvändare skapad"
   api_endpoint:
     caption: "API-slutpunkt"
     fields:

@@ -64,6 +64,9 @@ page:
             editable: false
             caption: Last Login
 
+          - source: expires_at
+            editable: true
+
   actions:
     - name: Back to List
       caption: Back to List

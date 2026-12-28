@@ -213,7 +213,7 @@ func (s *Scheduler) runJob(company string, job *gtables.JobQueue) {
 		// the job's user must still exist and be active: a deactivated or deleted user's jobs
 		// stop (Error) — their roles may still be stored
 		jobUser := gtables.NewUser(ftables.DBSource(s.db, "", s.dbType))
-		userActive := jobUser.Get(types.NewCode(userID)) && jobUser.Active
+		userActive := jobUser.Get(types.NewCode(userID)) && tables.UserCanWork(jobUser)
 		access := &session.Session{UserID: userID, Company: company}
 		if userActive {
 			access.SetPermissions(session.LoadPermissions(s.db, s.dbType, userID, company))

@@ -44,6 +44,7 @@ func init() {
 	objects.Codeunit(911, "AI Agent Run")
 	objects.Codeunit(912, "AI Agent Run Cleanup")
 	objects.Codeunit(913, "Create Demo Role")
+	objects.Codeunit(914, "Delete Expired Users")
 	objects.Codeunit(990, "Hello World")
 	objects.Codeunit(991, "Progress Demo")
 	objects.Codeunit(5636, "FA. Jnl.-Post")

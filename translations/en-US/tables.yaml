@@ -254,6 +254,7 @@ tables:
       password: "Password"
       last_login: "Last Login"
       sessions_valid_from: "Sessions Valid From"
+      expires_at: "Expires At"
       api_only: "API Only"
       kind: "Kind"
     options:
@@ -7245,6 +7246,7 @@ tables:
         ai_agent_refused: "AI Agent Refused"
         ai_agent_limit: "AI Agent Limit"
         data_exported: "Data Exported"
+        demo_user_created: "Demo User Created"
   api_endpoint:
     caption: "API Endpoint"
     fields:

@@ -276,6 +276,8 @@ codeunits:
     caption: "Oprydning af AI-agentkørsler"
   "913":
     caption: "Opret demorolle"
+  "914":
+    caption: "Slet udløbne brugere"
   "906":
     caption: "Vis bogføring"
   "907":
